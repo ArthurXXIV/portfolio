@@ -686,3 +686,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background-image: none; } }
 :root[data-theme="dark"] body { background-image: none; }
 #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+/* VCPL: full-width featured card, picture beside the text */
+.fcard.fwide { grid-column: 1 / -1; flex-direction: row; }
+.fcard.fwide .pthumb { width: 50%; flex: none; height: auto; min-height: 230px; border-bottom: 0; border-right: 1px solid var(--line); object-position: center bottom; }
+.fcard.fwide .fbody { justify-content: center; }
+.fcard.fwide .pshort { flex: none; }
+@media (max-width: 760px) { .fcard.fwide { flex-direction: column; } .fcard.fwide .pthumb { width: 100%; height: 170px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); } }
+.pimg[src*="vcpl"] { object-position: center bottom; }
